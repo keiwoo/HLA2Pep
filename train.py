@@ -17,8 +17,8 @@ logging.getLogger("transformers").setLevel(logging.INFO)
 set_seed(42)
 
 data_files = {}
-output_dir = "HLA2Pep"
 data_files["train"] = "train.json"
+output_dir = "HLA2Pep"
 builder_name = "json"
 raw_datasets = load_dataset(
     builder_name,
