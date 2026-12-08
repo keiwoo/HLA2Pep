@@ -30,7 +30,7 @@ tokenizer = AutoTokenizer.from_pretrained("keiwoo/HLA2Pep")
 model = EncoderDecoderModel.from_encoder_decoder_pretrained(
         "keiwoo/ESMC-300M", "keiwoo/RoBERTpep",
     dtype=torch.bfloat16
-    ).to('cpu')
+    ).to('cuda')
 
 def _encoder_forward_without_inputs_embeds(self, *args, **kwargs):
     kwargs.pop("inputs_embeds", None)
