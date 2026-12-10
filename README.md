@@ -11,7 +11,7 @@ This repository contains relevant information of our research article *Rapid des
 3. Download `transformers-4.57.6-py3-none-any.whl` to your path from [release](https://github.com/keiwoo/HLA2Pep/releases) and install with `pip install --force-reinstall --no-deps --no-index transformers-4.57.6-py3-none-any.whl`
 
 ### 2. Run the generation
-The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo) and will automatically download. If your machine is offline, please download them manually and replace `model_name` with download or path.
+The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo/HLA2Pep) and will automatically download. If your machine is offline, please download them manually in singal folder and replace `model_name` with download path.
 ```
 from transformers import EncoderDecoderModel, AutoTokenizer  
 import torch
@@ -19,7 +19,7 @@ import torch
 torch.cuda.manual_seed_all(42) # If you want different sequences every generation, uncomment this line. 
 device = torch.device('cuda:0')
 
-model_name = 'keiwoo/HLA2Pep'
+model_name = 'keiwoo/HLA2Pep' # or 'your_download_path/'
 model = EncoderDecoderModel.from_pretrained(
     model_name, 
     dtype=torch.float16,    # If your device does not support `BF16` precision mode
@@ -51,9 +51,11 @@ print(pep)
 > [!NOTE]
 > Install extra package first `pip install datasets==5.0.0` 
 
-Change the dataset and save path at [line 20](./train.py#L20) and [line 21](./train.py#L21). Simply run `CUDA_VISIBLE_DEVICES=1 python train.py` (edit CUDA_VISIBLE_DEVICES according to your machine and make sure it only has a **single** number to train on single GPU).
+1. Download dataset from [Hugging Face](https://huggingface.co/datasets/keiwoo/HLA2Pep). If your machine is offline, please download [ESMC-300M](https://huggingface.co/keiwoo/ESMC-300M) and [RoBERTpep](https://huggingface.co/keiwoo/RoBERTpep) manually in seperate folder and replace `model_name` with download path.
+2. Change the dataset and save path (or model path)at [line 20](./train.py#L20) and [line 21](./train.py#L21). 
+3. Simply run `CUDA_VISIBLE_DEVICES=1 python train.py` (edit CUDA_VISIBLE_DEVICES according to your machine and make sure it only has a **single** number to train on single GPU).
 
-If you want to use different dataset, make sure it is saved in the same JSON line format as we provide. After that, you can replace `model_name` with model path to test and generate using code above.
+If you want to use different dataset, make sure it is saved in the same JSON line format as we provide. After that, you can replace `model_name` with your model path to test and generate using code above.
 
 > If your device does not support `BF16` precision mode (GPU based on NVIDIA's Ampere and its subsequent architectures), you should set `bf16=False` at [line 32](./train.py#L32) and [line 129](./train.py#L129) which will cost 4x time more than at most.
 

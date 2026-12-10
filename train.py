@@ -6,7 +6,6 @@ from transformers import (
     EncoderDecoderModel, 
     Seq2SeqTrainer,
     Seq2SeqTrainingArguments,
-    Seq2SeqTrainingArguments,
     default_data_collator,
     set_seed
 )
@@ -126,7 +125,7 @@ trainer = DiffLRTrainer(
             per_device_eval_batch_size=128,
             num_train_epochs=2,
             save_total_limit=2,
-            # bf16=True,
+            bf16=True,
             do_train=True,
             gradient_accumulation_steps=2,
             warmup_ratio=0.05,
