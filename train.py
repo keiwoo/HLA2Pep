@@ -27,8 +27,9 @@ column_names = raw_datasets["train"].column_names
 
 tokenizer = AutoTokenizer.from_pretrained("keiwoo/HLA2Pep")
 model = EncoderDecoderModel.from_encoder_decoder_pretrained(
-        "keiwoo/ESMC-300M", "keiwoo/RoBERTpep",
-    dtype=torch.bfloat16
+        "keiwoo/ESMC-300M", "keiwoo/RoBERTpep", # or 'your_download_path_1/', 'your_download_path_2/'
+        dtype=torch.bfloat16                    # If your device does not support `BF16` precision mode
+                                                # (GPU based on NVIDIA's Ampere and its subsequent architectures), you should comment this line.
     ).to('cuda')
 
 def _encoder_forward_without_inputs_embeds(self, *args, **kwargs):
@@ -125,7 +126,7 @@ trainer = DiffLRTrainer(
             per_device_eval_batch_size=128,
             num_train_epochs=2,
             save_total_limit=2,
-            bf16=True,
+            bf16=True, # If your device does not support `BF16` precision mode, you should comment this line.
             do_train=True,
             gradient_accumulation_steps=2,
             warmup_ratio=0.05,
