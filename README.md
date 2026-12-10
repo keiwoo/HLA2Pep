@@ -8,7 +8,7 @@ This repository contains relevant information of our research article *Rapid des
 
 1. Create and activate a virtual environment with `python=3.12.x`
 2. Install esm package with `pip install esm==3.4.0`, this will handle all necessary package
-3. Download `transformers-4.57.6-py3-none-any.whl` to your path from release and install with `pip install --force-reinstall --no-deps --no-index transformers-4.57.6-py3-none-any.whl`
+3. Download `transformers-4.57.6-py3-none-any.whl` to your path from [release](https://github.com/keiwoo/HLA2Pep/releases) and install with `pip install --force-reinstall --no-deps --no-index transformers-4.57.6-py3-none-any.whl`
 
 ### 2. Run the generation
 The pre-trained models are at [Hugging Face](https://huggingface.co/keiwoo) and will automatically download. If your machine is offline, please download them manually and replace `model_name` with download or path.
@@ -17,12 +17,12 @@ from transformers import EncoderDecoderModel, AutoTokenizer
 import torch
 
 torch.cuda.manual_seed_all(42) # If you want different sequences every generation, uncomment this line. 
-device = torch.device('cpu')
+device = torch.device('cuda:0')
 
 model_name = 'keiwoo/HLA2Pep'
 model = EncoderDecoderModel.from_pretrained(
     model_name, 
-    # dtype=torch.float16,    # If your device does not support `BF16` precision mode
+    dtype=torch.float16,    # If your device does not support `BF16` precision mode
                             # (GPU based on NVIDIA's Ampere and its subsequent architectures), you should comment this line.
     ).to(device)
 model.eval()
